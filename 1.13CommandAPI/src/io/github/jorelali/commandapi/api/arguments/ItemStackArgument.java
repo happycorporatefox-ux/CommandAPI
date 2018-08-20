@@ -8,11 +8,7 @@ import com.mojang.brigadier.arguments.ArgumentType;
 public class ItemStackArgument implements Argument {
 
 	com.mojang.brigadier.arguments.ArgumentType<?> rawType;
-	
-	/*
-	 * ItemStack is = CraftItemStack.asBukkitCopy(ArgumentItemStack.a(cmdCtx, "item").a(cmdCtx.getArgument("amount", int.class), false));
-	 */
-	
+
 	/**
 	 * An ItemStack argument. Always returns an itemstack of size 1
 	 */
