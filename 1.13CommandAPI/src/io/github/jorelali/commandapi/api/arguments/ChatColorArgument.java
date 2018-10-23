@@ -17,8 +17,8 @@ public class ChatColorArgument implements Argument {
 	public ChatColorArgument() {
 		try {
 			
-			rawType = (ArgumentType<?>) ArgumentUtil.getNMS("ArgumentChatFormat").getDeclaredMethod("a").invoke(null);
-		} catch (IllegalAccessException | ClassNotFoundException | IllegalArgumentException | SecurityException | InvocationTargetException | NoSuchMethodException e) {
+			rawType = (ArgumentType<?>) ArgumentUtil.getMethod(ArgumentUtil.getNMS("ArgumentChatFormat"), "a").invoke(null);
+		} catch (IllegalAccessException | ClassNotFoundException | IllegalArgumentException | SecurityException | InvocationTargetException e) {
 			e.printStackTrace();
 		}
 	}
