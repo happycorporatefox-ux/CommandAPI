@@ -12,7 +12,7 @@ public class AdvancementArgument implements Argument {
 	com.mojang.brigadier.arguments.ArgumentType<?> rawType;
 	
 	/**
-	 * An EntityType argument. Represents the type of an Entity
+	 * An Advancement Argument. Represents a Bukkit Argument
 	 */
 	public AdvancementArgument() {
 		try {
