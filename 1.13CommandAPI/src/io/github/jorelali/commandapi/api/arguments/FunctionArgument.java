@@ -7,7 +7,7 @@ import io.github.jorelali.commandapi.api.FunctionWrapper;
 import io.github.jorelali.commandapi.api.SemiReflector;
 
 @SuppressWarnings("unchecked")
-public class FunctionArgument implements Argument {
+public class FunctionArgument implements Argument, CustomProvidedArgument {
 
 	ArgumentType<?> rawType;
 	
@@ -46,5 +46,10 @@ public class FunctionArgument implements Argument {
 	@Override
 	public CommandPermission getArgumentPermission() {
 		return permission;
+	}
+
+	@Override
+	public SuggestionProviders getSuggestionProvider() {
+		return SuggestionProviders.FUNCTION;
 	}
 }
