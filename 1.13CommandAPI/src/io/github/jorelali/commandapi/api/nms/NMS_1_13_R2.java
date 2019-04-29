@@ -43,7 +43,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 
 import io.github.jorelali.commandapi.api.FunctionWrapper;
-import io.github.jorelali.commandapi.api.SemiReflector;
+import io.github.jorelali.commandapi.api.CommandAPIHandler;
 import io.github.jorelali.commandapi.api.arguments.CustomProvidedArgument.SuggestionProviders;
 import io.github.jorelali.commandapi.api.arguments.EntitySelectorArgument.EntitySelector;
 import io.github.jorelali.commandapi.api.arguments.LocationArgument.LocationType;
@@ -129,7 +129,7 @@ public class NMS_1_13_R2 implements NMS {
 	}
 
 	@Override
-	public void createDispatcherFile(Object server, File file) {
+	public void createDispatcherFile(Object server, File file, CommandDispatcher dispatcher) {
 		((MinecraftServer) server).commandDispatcher.a(file);
 	}
 
@@ -154,7 +154,7 @@ public class NMS_1_13_R2 implements NMS {
 			case LOOT_TABLES:
 					return (context, builder) -> {
 					try {
-						Map<MinecraftKey, LootTable> map = (Map<MinecraftKey, LootTable>) SemiReflector.getField(LootTableRegistry.class, "e").get(getCLW(context).getServer().getLootTableRegistry());
+						Map<MinecraftKey, LootTable> map = (Map<MinecraftKey, LootTable>) CommandAPIHandler.getField(LootTableRegistry.class, "e").get(getCLW(context).getServer().getLootTableRegistry());
 						return ICompletionProvider.a((Iterable) map.keySet(), builder);
 					} catch (IllegalArgumentException | IllegalAccessException e) {
 						e.printStackTrace();
