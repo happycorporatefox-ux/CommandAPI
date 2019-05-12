@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Entity &amp; player arguments - 1.13CommandAPI Documentation</title>
+        <title>Entity &amp; player arguments - 1.13 CommandAPI Documentation v2.0</title>
         <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,7 +69,7 @@
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <ol class="chapter"><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html"><strong aria-hidden="true">2.</strong> Quickstart guide</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location argument</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html" class="active"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li></ol></li></ol>
+            <ol class="chapter"><li class="affix"><a href="intro.html">Introduction</a></li><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html"><strong aria-hidden="true">2.</strong> Setting up your development environment</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location arguments</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html" class="active"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li><li><a href="customarguments.html"><strong aria-hidden="true">4.6.</strong> Custom arguments</a></li><li><a href="literalarguments.html"><strong aria-hidden="true">4.7.</strong> Literal arguments</a></li></ol></li><li><a href="functions.html"><strong aria-hidden="true">5.</strong> Functions &amp; Tags</a></li><li><ol class="section"><li><a href="functionsetup.html"><strong aria-hidden="true">5.1.</strong> Setting up functions &amp; tags</a></li><li><a href="functionwrapper.html"><strong aria-hidden="true">5.2.</strong> The FunctionWrapper class</a></li><li><a href="functionarguments.html"><strong aria-hidden="true">5.3.</strong> Function arguments</a></li></ol></li><li><a href="permissions.html"><strong aria-hidden="true">6.</strong> Permissions</a></li></ol>
         </nav>
 
         <div id="page-wrapper" class="page-wrapper">
@@ -99,7 +99,7 @@
                             
                         </div>
 
-                        <h1 class="menu-title">1.13CommandAPI Documentation</h1> 
+                        <h1 class="menu-title">1.13 CommandAPI Documentation v2.0</h1> 
 
                         <div class="right-buttons">
                             <a href="print.html" title="Print this book" aria-label="Print this book">
@@ -134,7 +134,7 @@
                 <div id="content" class="content">
                     <main>
                         <a class="header" href="entityarguments.html#entity--player-arguments" id="entity--player-arguments"><h1>Entity &amp; player arguments</h1></a>
-<a class="header" href="entityarguments.html#entity-selector-arguments" id="entity-selector-arguments"><h2>Entity Selector Arguments</h2></a>
+<a class="header" href="entityarguments.html#entity-selector-argument" id="entity-selector-argument"><h2>Entity selector argument</h2></a>
 <p>Minecraft's <a href="https://minecraft.gamepedia.com/Commands#Target_selectors">target selectors</a> (e.g. <code>@a</code> or <code>@e</code>) are implemented using the <code>EntitySelectorArgument</code> class. This allows you to select specific entities based on certain attributes.</p>
 <p>The <code>EntitySelectorArgument</code> constructor requires an <code>EntitySelector</code> argument to determine what type of data to return. There are 4 types of entity selections which are available:</p>
 <ul>
@@ -171,8 +171,27 @@ CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&
 </code></pre>
 </li>
 </ul>
-<a class="header" href="entityarguments.html#player-arguments" id="player-arguments"><h2>Player arguments</h2></a>
-<p>The <code>PlayerArgument</code> class is very similar to <code>EntitySelectorArgument</code>, except it's specifically for <strong>one</strong> player. It also allows you to select a player based on their UUID.</p>
+<a class="header" href="entityarguments.html#player-argument" id="player-argument"><h2>Player argument</h2></a>
+<p>The <code>PlayerArgument</code> class is very similar <em>(almost identical)</em> to <code>EntitySelectorArgument</code>, with the EntitySelector <code>ONE_PLAYER</code>. It also allows you to select a player based on their UUID.</p>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>I've not tested the <code>PlayerArgument</code> enough to recommend using it over the <code>EntitySelectorArgument(EntitySelector.ONE_PLAYER)</code>. There may be other advantages to using this than the regular EntitySelectorArgument, but as of writing this documentation, I know not of the advantages nor disadvantages to using this argument type. Internally, the <code>PlayerArgument</code> uses the <code>GameProfile</code> class from Mojang's authlib, which may be able to retrieve offline players (untested).</p>
+</blockquote>
+<a class="header" href="entityarguments.html#entity-type-argument" id="entity-type-argument"><h2>Entity type argument</h2></a>
+<p>The <code>EntityTypeArgument</code> class is used to retrieve a type of entity as defined in the <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html"><code>EntityType</code></a> enum. In other words, this is an entity type, for example a pig or a zombie.</p>
+<a class="header" href="entityarguments.html#example---spawning-entities" id="example---spawning-entities"><h3>Example - Spawning entities</h3></a>
+<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+
+arguments.put(&quot;entity&quot;, new EntityTypeArgument());
+arguments.put(&quot;amount&quot;, new IntegerArgument(1, 100)); //Prevent spawning too many entities
+
+CommandAPI.getInstance().register(&quot;spawnmob&quot;, arguments, (sender, args) -&gt; {
+    Player player = (Player) sender;
+    for(int i = 0; i &lt; (int) args[1]; i++) {
+        player.getWorld().spawnEntity(player.getLocation(), (EntityType) args[0]);
+    }
+});
+</code></pre>
 
                     </main>
 
@@ -184,6 +203,10 @@ CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&
                             </a>
                         
 
+                        
+                            <a rel="next" href="customarguments.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
                         
 
                         <div style="clear: both"></div>
@@ -198,6 +221,10 @@ CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&
                     </a>
                 
 
+                
+                    <a href="customarguments.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
                 
             </nav>
 

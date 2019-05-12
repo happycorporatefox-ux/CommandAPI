@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Quickstart guide - 1.13CommandAPI Documentation</title>
+        <title>Setting up your development environment - 1.13 CommandAPI Documentation v2.0</title>
         <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,7 +69,7 @@
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <ol class="chapter"><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html" class="active"><strong aria-hidden="true">2.</strong> Quickstart guide</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location argument</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li></ol></li></ol>
+            <ol class="chapter"><li class="affix"><a href="intro.html">Introduction</a></li><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html" class="active"><strong aria-hidden="true">2.</strong> Setting up your development environment</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location arguments</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li><li><a href="customarguments.html"><strong aria-hidden="true">4.6.</strong> Custom arguments</a></li><li><a href="literalarguments.html"><strong aria-hidden="true">4.7.</strong> Literal arguments</a></li></ol></li><li><a href="functions.html"><strong aria-hidden="true">5.</strong> Functions &amp; Tags</a></li><li><ol class="section"><li><a href="functionsetup.html"><strong aria-hidden="true">5.1.</strong> Setting up functions &amp; tags</a></li><li><a href="functionwrapper.html"><strong aria-hidden="true">5.2.</strong> The FunctionWrapper class</a></li><li><a href="functionarguments.html"><strong aria-hidden="true">5.3.</strong> Function arguments</a></li></ol></li><li><a href="permissions.html"><strong aria-hidden="true">6.</strong> Permissions</a></li></ol>
         </nav>
 
         <div id="page-wrapper" class="page-wrapper">
@@ -99,7 +99,7 @@
                             
                         </div>
 
-                        <h1 class="menu-title">1.13CommandAPI Documentation</h1> 
+                        <h1 class="menu-title">1.13 CommandAPI Documentation v2.0</h1> 
 
                         <div class="right-buttons">
                             <a href="print.html" title="Print this book" aria-label="Print this book">
@@ -133,18 +133,22 @@
 
                 <div id="content" class="content">
                     <main>
-                        <a class="header" href="quickstart.html#quickstart" id="quickstart"><h1>Quickstart</h1></a>
-<a class="header" href="quickstart.html#adding-the-commandapi-to-your-project" id="adding-the-commandapi-to-your-project"><h2>Adding the CommandAPI to your project</h2></a>
-<a class="header" href="quickstart.html#manually-using-the-jar" id="manually-using-the-jar"><h3>Manually using the .jar</h3></a>
+                        <a class="header" href="quickstart.html#setting-up-your-development-environment" id="setting-up-your-development-environment"><h1>Setting up your development environment</h1></a>
+<p>To use the CommandAPI in your plugins, there are two methods of adding it to your development environment:</p>
+<a class="header" href="quickstart.html#manually-using-the-jar" id="manually-using-the-jar"><h2>Manually using the .jar</h2></a>
 <ul>
-<li>Download the v1.8.2 CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/tag/v1.8.2">here</a></li>
+<li>Download the latest CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/latest">here</a></li>
 <li>Add the CommandAPI.jar file to your project/environment's build path</li>
 <li>Add the plugin as a dependent in the plugin.yml (<code>depend: [CommandAPI]</code>)</li>
 </ul>
-<a class="header" href="quickstart.html#using-maven" id="using-maven"><h3>Using Maven</h3></a>
+<a class="header" href="quickstart.html#using-maven-recommended" id="using-maven-recommended"><h2>Using Maven (recommended)</h2></a>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>If you've never used maven before, I highly recommend it! It makes it easier to keep your code updated with the latest dependency updates. For information on how to set up a plugin using maven, you can read <a href="https://bukkit.gamepedia.com/Plugin_Tutorial">Bukkit's plugin tutorial</a>.</p>
+</blockquote>
 <ul>
 <li>
-<p>Add the maven repository:</p>
+<p>Add the maven repository to your <code>pom.xml</code> file:</p>
 <pre><code>&lt;repository&gt;
     &lt;id&gt;mccommandapi&lt;/id&gt;
     &lt;url&gt;https://raw.githubusercontent.com/JorelAli/1.13-Command-API/mvn-repo/1.13CommandAPI/&lt;/url&gt;
@@ -152,35 +156,18 @@
 </code></pre>
 </li>
 <li>
-<p>Add the dependency:</p>
+<p>Add the dependency to your <code>pom.xml</code>:</p>
 <pre><code>&lt;dependency&gt;
     &lt;groupId&gt;io.github.jorelali&lt;/groupId&gt;
     &lt;artifactId&gt;commandapi&lt;/artifactId&gt;
-    &lt;version&gt;1.8.2&lt;/version&gt;
+    &lt;version&gt;VERSION&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
+<p>A list of version numbers can be found <a href="https://github.com/JorelAli/1.13-Command-API/tree/mvn-repo/1.13CommandAPI/io/github/jorelali/commandapi">here</a>.
+For example, if you wanted to use version 2.0, you would use <code>&lt;version&gt;2.0&lt;/version&gt;</code></p>
 </li>
 <li>
 <p>Add the plugin as a dependent in the plugin.yml (<code>depend: [CommandAPI]</code>)</p>
-</li>
-</ul>
-<a class="header" href="quickstart.html#starting-template" id="starting-template"><h2>Starting template</h2></a>
-<ul>
-<li>
-<p>Generate a <code>LinkedHashMap&lt;String, Argument&gt;</code> to store your arguments for your command. The insertion order IS IMPORTANT.</p>
-<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; args = new LinkedHashMap&lt;&gt;();
-args.put(&quot;time&quot;, new IntegerArgument());
-</code></pre>
-</li>
-<li>
-<p>Register your command using the CommandAPI instance</p>
-<pre><code class="language-java">CommandAPI.getInstance().register(&quot;mycommand&quot;, arguments, (sender, args) -&gt; {
-    if(sender instanceof Player) {
-      Player player = (Player) sender;
-        player.getWorld().setTime((int) args[0]);
-    }
-});
-</code></pre>
 </li>
 </ul>
 

@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>1.13CommandAPI Documentation</title>
+        <title>1.13 CommandAPI Documentation v2.0</title>
         <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,7 +69,7 @@
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <ol class="chapter"><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html"><strong aria-hidden="true">2.</strong> Quickstart guide</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location argument</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li></ol></li></ol>
+            <ol class="chapter"><li class="affix"><a href="intro.html">Introduction</a></li><li><a href="installation.html"><strong aria-hidden="true">1.</strong> Installation for server owners</a></li><li><a href="quickstart.html"><strong aria-hidden="true">2.</strong> Setting up your development environment</a></li><li><a href="commandregistration.html"><strong aria-hidden="true">3.</strong> Command registration</a></li><li><a href="arguments.html"><strong aria-hidden="true">4.</strong> Arguments</a></li><li><ol class="section"><li><a href="primitivearguments.html"><strong aria-hidden="true">4.1.</strong> Primitive arguments</a></li><li><a href="locationargument.html"><strong aria-hidden="true">4.2.</strong> Location arguments</a></li><li><a href="chatarguments.html"><strong aria-hidden="true">4.3.</strong> Chat arguments</a></li><li><a href="stringarguments.html"><strong aria-hidden="true">4.4.</strong> String arguments</a></li><li><a href="entityarguments.html"><strong aria-hidden="true">4.5.</strong> Entity &amp; player arguments</a></li><li><a href="customarguments.html"><strong aria-hidden="true">4.6.</strong> Custom arguments</a></li><li><a href="literalarguments.html"><strong aria-hidden="true">4.7.</strong> Literal arguments</a></li></ol></li><li><a href="functions.html"><strong aria-hidden="true">5.</strong> Functions &amp; Tags</a></li><li><ol class="section"><li><a href="functionsetup.html"><strong aria-hidden="true">5.1.</strong> Setting up functions &amp; tags</a></li><li><a href="functionwrapper.html"><strong aria-hidden="true">5.2.</strong> The FunctionWrapper class</a></li><li><a href="functionarguments.html"><strong aria-hidden="true">5.3.</strong> Function arguments</a></li></ol></li><li><a href="permissions.html"><strong aria-hidden="true">6.</strong> Permissions</a></li></ol>
         </nav>
 
         <div id="page-wrapper" class="page-wrapper">
@@ -99,7 +99,7 @@
                             
                         </div>
 
-                        <h1 class="menu-title">1.13CommandAPI Documentation</h1> 
+                        <h1 class="menu-title">1.13 CommandAPI Documentation v2.0</h1> 
 
                         <div class="right-buttons">
                             <a href="print.html" title="Print this book" aria-label="Print this book">
@@ -133,9 +133,43 @@
 
                 <div id="content" class="content">
                     <main>
-                        <a class="header" href="print.html#installation-for-server-owners" id="installation-for-server-owners"><h1>Installation (For server owners)</h1></a>
+                        <a class="header" href="print.html#introduction" id="introduction"><h1>Introduction</h1></a>
+<p>Welcome to the documentation for the CommandAPI. The CommandAPI lets you create vanilla Minecraft commands which utilize the new command features which were implemented in Minecraft 1.13, including but not limited to:</p>
 <ul>
-<li>Download the v1.8.2 CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/tag/v1.8.2">here</a></li>
+<li>Having commands compatible with the vanilla <code>/execute</code> command</li>
+<li>Having commands which can be run using Minecraft functions</li>
+<li>Having better auto-completion and suggestions</li>
+<li>Having command type checks before execution (e.g. ensuring a number is within a certain range)</li>
+</ul>
+<a class="header" href="print.html#how-the-commandapi-works" id="how-the-commandapi-works"><h2>How the CommandAPI works</h2></a>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>This is a pretty important section, I would recommend reading before implementing the CommandAPI in your own projects. This section tells you about setup which is not stated anywhere else in the documentation. Think of it as the &quot;knowledge you should know before using this API&quot;.</p>
+</blockquote>
+<p>The CommandAPI does not follow the &quot;standard&quot; method of registering commands. In other words, commands which are registered with the CommandAPI will be registered as pure vanilla Minecraft commands as opposed to Bukkit or Spigot commands. This means that the following implications exist:</p>
+<ul>
+<li>Commands do not need to be declared in the <code>plugin.yml</code> file</li>
+<li>Commands are not &quot;linked&quot; to a certain plugin. In other words, you cannot look up which commands are registered by which plugin.</li>
+</ul>
+<p>In addition to this, command declarations are sent to each client using the <a href="https://wiki.vg/Command_Data">Command Data</a> packet. This means that commands using copious amounts of <code>LiteralArgument</code>s are highly discouraged, as this can cause clients to crash whilst joining the server. You can find out more about this quirk and how to avoid this in the <code>LiteralArgument</code> page TODO: fill this section.</p>
+<a class="header" href="print.html#how-this-documentation-works" id="how-this-documentation-works"><h2>How this documentation works</h2></a>
+<p>This documentation is split into the major sections that build up the CommandAPI. It's been designed in such a way that it should be easy to find exactly what you want to help you get started with the CommandAPI, how it's structured and how to make effective use of it. Each step of the way, the documentation will include examples which showcase how to use the CommandAPI.</p>
+<p>You can use the side bar on the left to access the various sections of the documentation and can change the theme to your liking using the paintbrush icon in the top left corner.</p>
+<p>Using the search icon in the top left corner, typing &quot;Example&quot; will show a list of examples which are included throughout the documentation.</p>
+<a class="header" href="print.html#documentation-changelog" id="documentation-changelog"><h2>Documentation changelog</h2></a>
+<p>Whenever a new version comes out, ensure you keep up to date on the latest changes to the documentation (You can view the documentation version at the top of the page). This changelog gives a brief overview of the changes to pages that were made in the transition to releases.</p>
+<ul>
+<li><strong>1.8 → 2.0</strong>
+<ul>
+<li><strong><a href="./arguments.html#arguments-with-overrideable-suggestions">Click here</a></strong> - Deprecated <code>SuggestedStringArgument</code>, use <code>.overrideSuggestions()</code> instead</li>
+<li><strong>Chapter TODO</strong> - <code>CustomArgument</code> page</li>
+<li><strong>Chapter TODO</strong> - The <code>DynamicSuggestedArgument</code> now has access to the <code>CommandSender</code> object</li>
+</ul>
+</li>
+</ul>
+<a class="header" href="print.html#installation-for-server-owners" id="installation-for-server-owners"><h1>Installation (For server owners)</h1></a>
+<ul>
+<li>Download the latest CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/latest">here</a></li>
 <li>Place the CommandAPI.jar file in your server's <code>plugins/</code> folder</li>
 <li>That's it!</li>
 </ul>
@@ -149,18 +183,22 @@ create-dispatcher-json: true
 <li><code>verbose-outputs</code> - Outputs command registration and unregistration logs in the console</li>
 <li><code>create-dispatcher-json</code> - Creates a <code>command_registration.json</code> file showing the mapping of registered commands</li>
 </ul>
-<a class="header" href="print.html#quickstart" id="quickstart"><h1>Quickstart</h1></a>
-<a class="header" href="print.html#adding-the-commandapi-to-your-project" id="adding-the-commandapi-to-your-project"><h2>Adding the CommandAPI to your project</h2></a>
-<a class="header" href="print.html#manually-using-the-jar" id="manually-using-the-jar"><h3>Manually using the .jar</h3></a>
+<a class="header" href="print.html#setting-up-your-development-environment" id="setting-up-your-development-environment"><h1>Setting up your development environment</h1></a>
+<p>To use the CommandAPI in your plugins, there are two methods of adding it to your development environment:</p>
+<a class="header" href="print.html#manually-using-the-jar" id="manually-using-the-jar"><h2>Manually using the .jar</h2></a>
 <ul>
-<li>Download the v1.8.2 CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/tag/v1.8.2">here</a></li>
+<li>Download the latest CommandAPI.jar from the download page <a href="https://github.com/JorelAli/1.13-Command-API/releases/latest">here</a></li>
 <li>Add the CommandAPI.jar file to your project/environment's build path</li>
 <li>Add the plugin as a dependent in the plugin.yml (<code>depend: [CommandAPI]</code>)</li>
 </ul>
-<a class="header" href="print.html#using-maven" id="using-maven"><h3>Using Maven</h3></a>
+<a class="header" href="print.html#using-maven-recommended" id="using-maven-recommended"><h2>Using Maven (recommended)</h2></a>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>If you've never used maven before, I highly recommend it! It makes it easier to keep your code updated with the latest dependency updates. For information on how to set up a plugin using maven, you can read <a href="https://bukkit.gamepedia.com/Plugin_Tutorial">Bukkit's plugin tutorial</a>.</p>
+</blockquote>
 <ul>
 <li>
-<p>Add the maven repository:</p>
+<p>Add the maven repository to your <code>pom.xml</code> file:</p>
 <pre><code>&lt;repository&gt;
     &lt;id&gt;mccommandapi&lt;/id&gt;
     &lt;url&gt;https://raw.githubusercontent.com/JorelAli/1.13-Command-API/mvn-repo/1.13CommandAPI/&lt;/url&gt;
@@ -168,35 +206,18 @@ create-dispatcher-json: true
 </code></pre>
 </li>
 <li>
-<p>Add the dependency:</p>
+<p>Add the dependency to your <code>pom.xml</code>:</p>
 <pre><code>&lt;dependency&gt;
     &lt;groupId&gt;io.github.jorelali&lt;/groupId&gt;
     &lt;artifactId&gt;commandapi&lt;/artifactId&gt;
-    &lt;version&gt;1.8.2&lt;/version&gt;
+    &lt;version&gt;VERSION&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
+<p>A list of version numbers can be found <a href="https://github.com/JorelAli/1.13-Command-API/tree/mvn-repo/1.13CommandAPI/io/github/jorelali/commandapi">here</a>.
+For example, if you wanted to use version 2.0, you would use <code>&lt;version&gt;2.0&lt;/version&gt;</code></p>
 </li>
 <li>
 <p>Add the plugin as a dependent in the plugin.yml (<code>depend: [CommandAPI]</code>)</p>
-</li>
-</ul>
-<a class="header" href="print.html#starting-template" id="starting-template"><h2>Starting template</h2></a>
-<ul>
-<li>
-<p>Generate a <code>LinkedHashMap&lt;String, Argument&gt;</code> to store your arguments for your command. The insertion order IS IMPORTANT.</p>
-<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; args = new LinkedHashMap&lt;&gt;();
-args.put(&quot;time&quot;, new IntegerArgument());
-</code></pre>
-</li>
-<li>
-<p>Register your command using the CommandAPI instance</p>
-<pre><code class="language-java">CommandAPI.getInstance().register(&quot;mycommand&quot;, arguments, (sender, args) -&gt; {
-    if(sender instanceof Player) {
-      Player player = (Player) sender;
-        player.getWorld().setTime((int) args[0]);
-    }
-});
-</code></pre>
 </li>
 </ul>
 <a class="header" href="print.html#command-registration" id="command-registration"><h1>Command registration</h1></a>
@@ -227,6 +248,8 @@ args.put(&quot;time&quot;, new IntegerArgument());
 <tr><td> <code>CommandAPI.getInstance().unregister(&quot;gamemode&quot;, true)</code> </td><td> Force unregisters all <code>/gamemode</code> commands from all plugins, Minecraft, Bukkit and Spigot. This includes <code>/minecraft:gamemode</code>, in addition to any other plugins which register <code>/gamemode</code> </td></tr>
 </tbody></table>
 <a class="header" href="print.html#arguments" id="arguments"><h1>Arguments</h1></a>
+<p>TODO: Write about declaration of functions (linkedhashmap etc.), the naming convention (it doesn't matter, but has to be unique)</p>
+<a class="header" href="print.html#list-of-arguments" id="list-of-arguments"><h2>List of arguments</h2></a>
 <p>Arguments are found in the <code>io.github.jorelali.commandapi.api.arguments</code> package.</p>
 <table><thead><tr><th align="center">          Argument class          </th><th align="center">                          Data type                           </th><th align="center">                      Description                       </th></tr></thead><tbody>
 <tr><td align="center">        <code>BooleanArgument</code>         </td><td align="center">                          <code>boolean</code>                           </td><td align="center">                                                        </td></tr>
@@ -265,7 +288,9 @@ CommandAPI.getInstance().register(&quot;cmd&quot;, arguments, (sender, args) -&g
 });
 </code></pre>
 <a class="header" href="print.html#arguments-with-overrideable-suggestions" id="arguments-with-overrideable-suggestions"><h2>Arguments with overrideable suggestions</h2></a>
-<p>Some arguments have a feature allowing you to override the list of suggestions they provide. For example, say you have a plugin which has a &quot;friend list&quot; for players. If you want to say, teleport to a friend in that list, you could use a <code>PlayerArgument</code>, which has the list of suggestions overridden with the list of friends that that player has.</p>
+<p>Some arguments have a feature allowing you to override the list of suggestions they provide. This is achieved by using <code>.overrideSuggestions(String[])</code> on an instance of an argument, with the String array consisting of suggestions that will be shown to the user whilst they type their command. It's been designed such that this returns the same argument so it can be used inline (handy, eh?)</p>
+<a class="header" href="print.html#example---friend-list-by-overriding-suggestions" id="example---friend-list-by-overriding-suggestions"><h3>Example - Friend list by overriding suggestions</h3></a>
+<p>Say you have a plugin which has a &quot;friend list&quot; for players. If you want to teleport to a friend in that list, you could use a <code>PlayerArgument</code>, which has the list of suggestions overridden with the list of friends that that player has.</p>
 <pre><code class="language-java">String[] friends = //Some String array populated with friends
 
 LinkedHashMap&lt;String, ArgumentType&gt; arguments = new LinkedHashMap&lt;&gt;();
@@ -277,7 +302,6 @@ CommandAPI.getInstance().register(&quot;friendtp&quot;, arguments, (sender, args
     player.teleport(target);
 });
 </code></pre>
-<p>To override suggestions, use the <code>overrideSuggestions()</code> method and provide a String array of suggestions that will be shown when the user types their command.</p>
 <a class="header" href="print.html#primitive-arguments" id="primitive-arguments"><h1>Primitive arguments</h1></a>
 <a class="header" href="print.html#boolean-arguments" id="boolean-arguments"><h2>Boolean arguments</h2></a>
 <p>The <code>BooleanArgument</code> class represents boolean values <code>true</code> and <code>false</code>.</p>
@@ -340,7 +364,16 @@ CommandAPI.getInstance().register(&quot;namecolor&quot;, arguments, (sender, arg
 });
 </code></pre>
 <a class="header" href="print.html#chat-component-argument" id="chat-component-argument"><h2>Chat component argument</h2></a>
-<p><strong>The <code>ChatComponentArgument</code> class requires a Spigot/PaperSpigot server in order to function - it will NOT work on a CraftBukkit server (Throws a <code>SpigotNotFoundException</code>)</strong></p>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>The <code>ChatComponentArgument</code> class is dependent on a Spigot based server. This means that the <code>ChatComponentArgument</code> will not work on a non-Spigot based server, such as CraftBukkit. If you use this class on a non-Spigot based server, it will throw a <code>SpigotNotFoundException</code></p>
+<p>Spigot based servers include, but are not limited to:</p>
+<ul>
+<li>Spigot</li>
+<li>PaperSpigot</li>
+<li>TacoSpigot</li>
+</ul>
+</blockquote>
 <p>The <code>ChatComponentArgument</code> class accepts raw JSON as valid input. This is converted into Spigot's <code>BaseComponent[]</code> which can be used for books and raw messages. You can read more about raw JSON <a href="https://minecraft.gamepedia.com/Commands#Raw_JSON_text">here</a>.</p>
 <a class="header" href="print.html#example---book-made-from-raw-json" id="example---book-made-from-raw-json"><h3>Example - Book made from raw JSON</h3></a>
 <pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
@@ -423,7 +456,7 @@ CommandAPI.getInstance().register(&quot;msg&quot;, arguments, (sender, args) -&g
 <li>Any command where you want to parse arguments similar to how regular Bukkit would</li>
 </ul>
 <a class="header" href="print.html#entity--player-arguments" id="entity--player-arguments"><h1>Entity &amp; player arguments</h1></a>
-<a class="header" href="print.html#entity-selector-arguments" id="entity-selector-arguments"><h2>Entity Selector Arguments</h2></a>
+<a class="header" href="print.html#entity-selector-argument" id="entity-selector-argument"><h2>Entity selector argument</h2></a>
 <p>Minecraft's <a href="https://minecraft.gamepedia.com/Commands#Target_selectors">target selectors</a> (e.g. <code>@a</code> or <code>@e</code>) are implemented using the <code>EntitySelectorArgument</code> class. This allows you to select specific entities based on certain attributes.</p>
 <p>The <code>EntitySelectorArgument</code> constructor requires an <code>EntitySelector</code> argument to determine what type of data to return. There are 4 types of entity selections which are available:</p>
 <ul>
@@ -460,8 +493,287 @@ CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&
 </code></pre>
 </li>
 </ul>
-<a class="header" href="print.html#player-arguments" id="player-arguments"><h2>Player arguments</h2></a>
-<p>The <code>PlayerArgument</code> class is very similar to <code>EntitySelectorArgument</code>, except it's specifically for <strong>one</strong> player. It also allows you to select a player based on their UUID.</p>
+<a class="header" href="print.html#player-argument" id="player-argument"><h2>Player argument</h2></a>
+<p>The <code>PlayerArgument</code> class is very similar <em>(almost identical)</em> to <code>EntitySelectorArgument</code>, with the EntitySelector <code>ONE_PLAYER</code>. It also allows you to select a player based on their UUID.</p>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>I've not tested the <code>PlayerArgument</code> enough to recommend using it over the <code>EntitySelectorArgument(EntitySelector.ONE_PLAYER)</code>. There may be other advantages to using this than the regular EntitySelectorArgument, but as of writing this documentation, I know not of the advantages nor disadvantages to using this argument type. Internally, the <code>PlayerArgument</code> uses the <code>GameProfile</code> class from Mojang's authlib, which may be able to retrieve offline players (untested).</p>
+</blockquote>
+<a class="header" href="print.html#entity-type-argument" id="entity-type-argument"><h2>Entity type argument</h2></a>
+<p>The <code>EntityTypeArgument</code> class is used to retrieve a type of entity as defined in the <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html"><code>EntityType</code></a> enum. In other words, this is an entity type, for example a pig or a zombie.</p>
+<a class="header" href="print.html#example---spawning-entities" id="example---spawning-entities"><h3>Example - Spawning entities</h3></a>
+<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+
+arguments.put(&quot;entity&quot;, new EntityTypeArgument());
+arguments.put(&quot;amount&quot;, new IntegerArgument(1, 100)); //Prevent spawning too many entities
+
+CommandAPI.getInstance().register(&quot;spawnmob&quot;, arguments, (sender, args) -&gt; {
+    Player player = (Player) sender;
+    for(int i = 0; i &lt; (int) args[1]; i++) {
+        player.getWorld().spawnEntity(player.getLocation(), (EntityType) args[0]);
+    }
+});
+</code></pre>
+<a class="header" href="print.html#custom-arguments" id="custom-arguments"><h1>Custom arguments</h1></a>
+<p>oh boy.</p>
+<a class="header" href="print.html#literal-arguments" id="literal-arguments"><h1>Literal arguments</h1></a>
+<p>Literal arguments are used to represent &quot;forced options&quot; for a command. For instance, take Minecraft's <code>/gamemode</code> command. The syntax consists of the following:</p>
+<pre><code>/gamemode &lt;mode&gt; [player]
+</code></pre>
+<p>It consists of a gamemode, followed by an optional player argument. The list of gamemodes are as follows:</p>
+<pre><code>/gamemode survival 
+/gamemode creative
+/gamemode adventure
+/gamemode spectator
+</code></pre>
+<p>Unlike regular commands (as those implemented by Bukkit for example), these four options are &quot;hardcoded&quot; - they're not &quot;suggestions&quot;. The user can <em>only</em> enter one of these four examples, no other values are allowed.</p>
+<a class="header" href="print.html#literal-arguments-vs-regular-arguments" id="literal-arguments-vs-regular-arguments"><h2>Literal arguments vs regular arguments</h2></a>
+<p>Unlike regular arguments that are shown in this chapter, the literal argument is <em>technically</em> not an argument. Due to this fact, the literal argument is <strong>not</strong> present in the <code>args[]</code> for the command declaration.</p>
+<a class="header" href="print.html#example---literal-arguments-and-regular-arguments" id="example---literal-arguments-and-regular-arguments"><h3>Example - Literal arguments and regular arguments</h3></a>
+<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+arguments.put(&quot;literal&quot;, new LiteralArgument(&quot;hello&quot;));
+arguments.put(&quot;text&quot;, new TextArgument());
+
+CommandAPI.getInstance().register(&quot;mycommand&quot;, arguments, (sender, args) -&gt; {
+    /* This gives the variable &quot;text&quot; the contents of the 
+     * TextArgument, and not the literal &quot;hello&quot; */
+    String text = (String) args[0];
+});
+</code></pre>
+<p>As you can see from this example, when you retrieve <code>args[0]</code>, it returns the value of the <code>TextArgument</code> instead of the <code>LiteralArgument</code></p>
+<a class="header" href="print.html#example---gamemode-command-using-literal-arguments" id="example---gamemode-command-using-literal-arguments"><h2>Example - Gamemode command using literal arguments</h2></a>
+<p>This is a demonstration of how you could create a command similar to Minecraft's <code>/gamemode</code> command by using literal arguments. To do this, we are effectively registering 4 separate commands, each called <code>/gamemode</code>, but with different literal arguments.</p>
+<pre><code class="language-java">//Create a map of gamemode names to their respective objects
+HashMap&lt;String, GameMode&gt; gamemodes = new HashMap&lt;&gt;();
+gamemodes.put(&quot;adventure&quot;, GameMode.ADVENTURE);
+gamemodes.put(&quot;creative&quot;, GameMode.CREATIVE);
+gamemodes.put(&quot;spectator&quot;, GameMode.SPECTATOR);
+gamemodes.put(&quot;survival&quot;, GameMode.SURVIVAL);
+
+//Iterate over the map
+for(String key : gamemodes.keySet()) {
+    
+    //Create our arguments as usual, using the LiteralArgument for the name of the gamemode
+    LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+    arguments.put(key, new LiteralArgument(key));
+    
+    //Register the command as usual
+    CommandAPI.getInstance().register(&quot;gamemode&quot;, arguments, (sender, args) -&gt; {
+        if(sender instanceof Player) {
+            Player player = (Player) sender;
+            
+            //Retrieve the object from the map via the key and NOT the args[]
+            player.setGameMode(gamemodes.get(key));
+        }
+    });
+}
+</code></pre>
+<a class="header" href="print.html#literal-argument-warnings" id="literal-argument-warnings"><h2>Literal argument warnings</h2></a>
+<p>Literal arguments require a string in the constructor. If the literal is an empty String or is null, the CommandAPI will throw a <code>BadLiteralException</code>.</p>
+<p>Because literal arguments are <em>&quot;hardcoded&quot;</em>, each literal is effectively mapped to a single command. This is shown when using the configuration option <code>create-dispatcher-json: true</code> which shows the JSON result of registered commands. For instance, take the <code>/defaultgamemode</code> command:</p>
+<pre><code class="language-json">&quot;defaultgamemode&quot;: {
+    &quot;type&quot;: &quot;literal&quot;,
+    &quot;children&quot;: {
+        &quot;adventure&quot;: {
+            &quot;type&quot;: &quot;literal&quot;,
+            &quot;executable&quot;: true
+        },
+        &quot;creative&quot;: {
+            &quot;type&quot;: &quot;literal&quot;,
+            &quot;executable&quot;: true
+        },
+        &quot;spectator&quot;: {
+            &quot;type&quot;: &quot;literal&quot;,
+            &quot;executable&quot;: true
+        },
+        &quot;survival&quot;: {
+            &quot;type&quot;: &quot;literal&quot;,
+            &quot;executable&quot;: true
+        }
+    }
+},
+</code></pre>
+<p>Each option produces a new &quot;command&quot; in the tree of commands. This means that having exceptionally large lists of literals, or nested literals (e.g. <code>/command &lt;literal1&gt; &lt;literal2&gt;</code>) can cause very large trees which cannot be sent to the clients <em>(it can cause clients to crash)</em>.</p>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>Take care when using literal arguments. If your list of arguments is exceptionally large, or contains many nested arguments, the server may be unable to send the command information to the client. If many command argument choices are required, consider using a <code>StringArgument</code> and using <code>.overrideSuggestions()</code> to create your own list of required arguments.</p>
+</blockquote>
+<a class="header" href="print.html#functions" id="functions"><h1>Functions</h1></a>
+<p>The CommandAPI has support to use Minecraft's <a href="https://minecraft.gamepedia.com/Function_(Java_Edtion)">functions</a> within your plugins. This is handled by using a class provided by the CommandAPI called <code>FunctionWrapper</code>, which allows you to execute functions. The CommandAPI also provides support to let you run your own commands within Minecraft function files.</p>
+<a class="header" href="print.html#using-custom-commands-in-functions" id="using-custom-commands-in-functions"><h2>Using custom commands in functions</h2></a>
+<p>In order to use a command from your plugin in a <code>.mcfunction</code> file, you must register your command in your plugin's <code>onLoad()</code> method, instead of the <code>onEnable()</code> method. Failure to do so will not allow the command to be registered for Minecraft functions, causing the function file to fail to load during the server startup phase.</p>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>In short, if you want to register a command which can be used in Minecraft functions, register it in your plugin's <code>onLoad()</code> method.</p>
+</blockquote>
+<a class="header" href="print.html#example---registering-command-for-use-in-a-function" id="example---registering-command-for-use-in-a-function"><h3>Example - Registering command for use in a function</h3></a>
+<pre><code class="language-java">public class Main extends JavaPlugin {
+
+    @Override
+    public void onLoad() {
+        //Commands which will be used in Minecraft functions are registered here
+
+        CommandAPI.getInstance().register(&quot;killall&quot;, new LinkedHashMap&lt;&gt;(), (sender, args) -&gt; {
+            //Kills all enemies in all worlds
+            Bukkit.getWorlds()
+                .forEach(w -&gt; w.getLivingEntities()
+                    .forEach(e -&gt; e.setHealth(0))
+                );
+        });
+    }
+    
+    @Override
+    public void onEnable() {
+        //Register all other commands here
+    } 
+}
+</code></pre>
+<a class="header" href="print.html#setting-up-functions--tags" id="setting-up-functions--tags"><h1>Setting up functions &amp; tags</h1></a>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>Most developers can completely skip this section. This is for those that are unfamiliar with functions and tags and is less about how the CommandAPI works.</p>
+</blockquote>
+<p>This section explains how functions are declared and set up for use in a Minecraft server. This is ideal for server owners who've never set up functions, or developers <em>(like the Command API's creator)</em> that has no idea how to set this sort of thing up.</p>
+<a class="header" href="print.html#creating-functions" id="creating-functions"><h2>Creating functions</h2></a>
+<p>Functions are text files <em>(with the <code>.mcfunction</code> extension)</em> which contains lists of functions which are executed one after another. Each line of the file is a valid Minecraft command. Say we have <code>text.mcfunction</code>:</p>
+<pre><code>killall
+say Killed all living entities on the server
+</code></pre>
+<p>This will run the custom command killall <em>(as declared in <strong>Chapter 5 - Functions</strong>)</em>, and then broadcast a message to all players stating that all entities were killed.</p>
+<a class="header" href="print.html#creating-tags" id="creating-tags"><h2>Creating tags</h2></a>
+<p>Tags are json files which contain a list of functions. Tags let you run multiple functions at a time. Say we have a tag called <code>mytag.json</code>:</p>
+<pre><code class="language-json">{
+    &quot;values&quot;: [
+        &quot;mycustomnamespace:test&quot;,
+        &quot;mycustomnamespace:test2&quot;
+    ]
+}
+</code></pre>
+<p>This will run the function <code>test</code> and the function <code>test2</code>, which are in the namespace <code>mycustomnamespace</code>.</p>
+<a class="header" href="print.html#namespaces--where-to-place-everything" id="namespaces--where-to-place-everything"><h2>Namespaces &amp; where to place everything</h2></a>
+<p>The following hierarchy explains where functions and tags go. In this diagram, the two functions <code>test</code> and <code>test2</code> are in a directory called <code>functions</code>. There is also a tag called <code>mytag</code> which is placed in the <code>tags</code> directory under <code>functions</code>. These are all under the <em>namespace</em> called <code>mycustomnamespace</code></p>
+<pre><code>server/
+├── world/
+│   ├── advancements/
+│   ├── data/
+│   ├── datapacks/
+│   │   └── bukkit/
+│   │       ├── pack.mcmeta
+│   │       └── data/
+│   │           └── mycustomnamespace/
+│   │               ├── functions/
+│   │               │   ├── test.mcfunction
+│   │               │   └── test2.mcfunction
+│   │               └── tags/
+│   │                   └── functions/
+│   │                       └── mytag.json
+│   └── ...
+├── world_nether/
+├── world_the_end/
+├── ...
+└── spigot.jar
+</code></pre>
+<p>To execute the <code>test</code> function, you would run the following command:</p>
+<pre><code>/function mycustomnamespace:test
+</code></pre>
+<p>To execute the <code>mytag</code> tag, you would run the following command:</p>
+<pre><code>/function #mycustomnamespace:mytag
+</code></pre>
+<a class="header" href="print.html#the-functionwrapper" id="the-functionwrapper"><h1>The FunctionWrapper</h1></a>
+<p>The CommandAPI includes the <code>FunctionWrapper</code> class which is a wrapper for Minecraft's functions. It allows you to execute the commands that are represented by the respective <code>.mcfunction</code> file. There most important thing to note with the <code>FunctionWrapper</code>, and that it <em>does not &quot;store&quot; the functions inside it</em>, instead it just <em>stores what the function does</em>. In other words, you cannot &quot;extract&quot; the list of commands from a <code>FunctionWrapper</code> object.</p>
+<a class="header" href="print.html#functionwrapper-methods" id="functionwrapper-methods"><h2>FunctionWrapper methods</h2></a>
+<p>The <code>FunctionWrapper</code> class consists of two methods:</p>
+<table><thead><tr><th> Method            </th><th> Result on execution                                  </th></tr></thead><tbody>
+<tr><td> <code>run()</code>           </td><td> Executes the Minecraft function                      </td></tr>
+<tr><td> <code>runAs(Entity)</code>   </td><td> Executes the Minecraft function as a specific Entity </td></tr>
+</tbody></table>
+<p>The <code>FunctionWrapper</code> also implements the <code>Keyed</code> interface, allowing you to retrieve the NamespacedKey for this function using <code>getKey()</code>.</p>
+<a class="header" href="print.html#function-arguments" id="function-arguments"><h1>Function arguments</h1></a>
+<p>The <code>FunctionArgument</code> class is used to represent a function or a tag in Minecraft. When retrieving an instance of the argument, it will return a <code>FunctionWrapper[]</code>, where each <code>FunctionWrapper</code> consists of a Minecraft function.</p>
+<p>Therefore, if a user supplies a single function, the <code>FunctionWrapper[]</code> will be of size 1, and if the user supplies a tag which can consist of multiple functions, the <code>FunctionWrapper[]</code> will consist of the array of functions as declared by that tag.</p>
+<a class="header" href="print.html#example---minecrafts-function-command" id="example---minecrafts-function-command"><h2>Example - Minecraft's /function command</h2></a>
+<p>Here, we implement Minecraft's <code>/function</code> command which is used to execute a function.</p>
+<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+arguments.put(&quot;function&quot;, new FunctionArgument());
+
+CommandAPI.getInstance().register(&quot;runfunction&quot;, arguments, (sender, args) -&gt; {
+    FunctionWrapper[] functions = (FunctionWrapper[]) args[0];
+
+    //Run all functions that the user stated
+    for(FunctionWrapper function : functions) {
+        function.run();
+    }
+
+});
+</code></pre>
+<a class="header" href="print.html#permissions" id="permissions"><h1>Permissions</h1></a>
+<p>Permissions let you control which players are allowed to execute which commands. This is handled using the <code>CommandPermission</code> class, which has the following uses:</p>
+<ul>
+<li>Requires OP to execute a command:
+<pre><code class="language-java">CommandPermission.OP
+</code></pre>
+</li>
+<li>Anyone can execute a command:
+<pre><code class="language-java">CommandPermission.NONE
+</code></pre>
+</li>
+<li>Requires a specific permission node to exeucte a command:
+<pre><code class="language-java">CommandPermission.fromString(&quot;my.permission&quot;)
+</code></pre>
+</li>
+</ul>
+<a class="header" href="print.html#registering-permissions-to-commands" id="registering-permissions-to-commands"><h2>Registering permissions to commands</h2></a>
+<p>To add a permission to a command, you can use any of the following constructors with a valid <code>CommandAPI</code> instance:</p>
+<pre><code class="language-java">register(String commandName, CommandPermission, LinkedHashMap&lt;String, Argument&gt;, CommandExecutor);
+register(String commandName, CommandPermission, String[] aliases, LinkedHashMap&lt;String, Argument&gt;, CommandExecutor)
+</code></pre>
+<a class="header" href="print.html#example---god-command-with-permissions" id="example---god-command-with-permissions"><h3>Example - /god command with permissions</h3></a>
+<pre><code class="language-java">LinkedHashMap&lt;String, Argument&gt; arguments = new LinkedHashMap&lt;&gt;();
+
+//Register the /god command with the permission node &quot;command.god&quot;
+CommandAPI.getInstance().register(&quot;god&quot;, CommandPermission.fromString(&quot;command.god&quot;), arguments, (sender, args) -&gt; {
+    if(sender instanceof Player) {
+        ((Player) sender).setInvulnerable(true);
+    }
+});
+
+//Add a target argument to allow /god &lt;target&gt;
+arguments.put(&quot;target&quot;, new EntitySelectorArgument(EntitySelector.ONE_PLAYER));
+
+//Require &quot;command.god&quot; permission node to execute /god &lt;target&gt;
+CommandAPI.getInstance().register(&quot;god&quot;, CommandPermission.fromString(&quot;command.god&quot;), arguments, (sender, args) -&gt; {
+    ((Player) args[0]).setInvulnerable(true);
+});
+</code></pre>
+<a class="header" href="print.html#registering-permissions-to-arguments" id="registering-permissions-to-arguments"><h2>Registering permissions to arguments</h2></a>
+<p>For further fine-tuning of permission management, the CommandAPI allows you to add permissions to individual arguments. This prevents the user from executing a command with a specific argument if they do not have a specific permission.</p>
+<p>This is done by using the <code>.withPermission(CommandPermission)</code> method at the end of an argument.</p>
+<p>If a player does not have the required permission:</p>
+<ul>
+<li>The argument hover text which suggests what the command is will not be shown</li>
+<li>The player will receive an error if they try to type something in for that argument</li>
+<li>Suggestions, such as a list of materials or players will not be shown</li>
+</ul>
+<a class="header" href="print.html#example---kill-command-with-argument-permissions" id="example---kill-command-with-argument-permissions"><h3>Example - /kill command with argument permissions</h3></a>
+<pre><code class="language-java">LinkedHashMap&lt;String, ArgumentType&gt; arguments = new LinkedHashMap&lt;&gt;();
+
+//Register /kill command normally. Since no permissions are applied, anyone can run this command
+CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&gt; {
+    ((Player) sender).setHealth(0);
+});
+
+//Adds the OP permission to the &quot;target&quot; argument. The sender requires OP to execute /kill &lt;target&gt;
+arguments.put(&quot;target&quot;, new PlayerArgument().withPermission(CommandPermission.OP));
+
+CommandAPI.getInstance().register(&quot;kill&quot;, arguments, (sender, args) -&gt; {
+    ((Player) args[0]).setHealth(0);
+});
+</code></pre>
+<blockquote>
+<p><strong>Developer's Note:</strong></p>
+<p>As you can see, there are multiple ways of applying permissions to commands with arguments. In the /god command shown above, the permission was applied to the whole command. In the /kill command shown above, the permission was applied to the argument.</p>
+<p>There's not really much difference between the two methods, but I personally would use argument permissions with <code>.withPermission()</code> as it has greater control over arguments.</p>
+</blockquote>
 
                     </main>
 
