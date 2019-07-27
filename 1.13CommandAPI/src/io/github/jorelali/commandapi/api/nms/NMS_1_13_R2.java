@@ -1,6 +1,7 @@
 package io.github.jorelali.commandapi.api.nms;
 
 import java.io.File;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -84,9 +85,17 @@ import net.minecraft.server.v1_13_R2.MinecraftServer;
 import net.minecraft.server.v1_13_R2.Vec3D;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
-@SafeReflection(target = CraftSound.class, field = "minecraftKey", versions = "1.13.2")
-@SafeReflection(target = LootTableRegistry.class, field = "e", versions = "1.13.2")
+@SafeReflection(target = CraftSound.class, field = "minecraftKey", versions = {"1.13.1", "1.13.2"})
+@SafeReflection(target = LootTableRegistry.class, field = "e", versions = {"1.13.1", "1.13.2"})
+@SafeReflection(target = CommandListenerWrapper.class, method = "f", versions = "1.13.1")
+@SafeReflection(target = CommandListenerWrapper.class, method = "getEntity", versions = "1.13.2")
 public class NMS_1_13_R2 implements NMS {
+	
+	private String version;
+
+	public NMS_1_13_R2(String hoVersion) {
+		this.version = hoVersion;
+	}
 	
 	private CommandListenerWrapper getCLW(CommandContext cmdCtx) {
 		return (CommandListenerWrapper) cmdCtx.getSource();
@@ -207,7 +216,22 @@ public class NMS_1_13_R2 implements NMS {
 	public CommandSender getSenderForCommand(CommandContext cmdCtx) {
 		CommandSender sender = getCLW(cmdCtx).getBukkitSender();
 		
-		Entity proxyEntity = getCLW(cmdCtx).getEntity();
+		String methodName = null;
+		switch(version) {
+			case "1.13.1":
+				methodName = "f";
+				break;
+			case "1.13.2":
+				methodName = "getEntity";
+				break;
+		}
+		
+		Entity proxyEntity = null;
+		try {
+			proxyEntity = (Entity) CommandAPIHandler.getMethod(CommandListenerWrapper.class, methodName).invoke(getCLW(cmdCtx));
+		} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
+			e.printStackTrace();
+		}
 		if(proxyEntity != null) {
 			CommandSender proxy = ((Entity) proxyEntity).getBukkitEntity();
 			
