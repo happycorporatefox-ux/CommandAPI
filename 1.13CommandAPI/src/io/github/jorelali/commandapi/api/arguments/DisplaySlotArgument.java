@@ -34,7 +34,7 @@ public class DisplaySlotArgument implements Argument, OverrideableSuggestions {
 		return false;
 	}
 	
-	private String[] suggestions;
+	private String[] suggestions = new String[] {"list", "sidebar", "belowName"};
 	
 	@Override
 	public DisplaySlotArgument overrideSuggestions(String... suggestions) {
