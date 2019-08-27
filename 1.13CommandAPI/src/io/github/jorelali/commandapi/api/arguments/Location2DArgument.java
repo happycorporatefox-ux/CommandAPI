@@ -83,6 +83,6 @@ public class Location2DArgument implements Argument, OverrideableSuggestions {
 	
 	@Override
 	public CommandAPIArgumentType getArgumentType() {
-		return CommandAPIArgumentType.LOCATION2D;
+		return CommandAPIArgumentType.LOCATION_2D;
 	}
 }
