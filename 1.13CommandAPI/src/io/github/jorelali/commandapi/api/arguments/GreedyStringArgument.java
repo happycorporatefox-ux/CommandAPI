@@ -6,7 +6,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import io.github.jorelali.commandapi.api.CommandPermission;
 
 @SuppressWarnings("unchecked")
-public class GreedyStringArgument implements Argument, OverrideableSuggestions {
+public class GreedyStringArgument implements Argument, OverrideableSuggestions, GreedyArgument {
 
 	ArgumentType<?> rawType;
 	
