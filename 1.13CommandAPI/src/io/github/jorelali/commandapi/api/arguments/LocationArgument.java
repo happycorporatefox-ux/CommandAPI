@@ -9,18 +9,6 @@ import io.github.jorelali.commandapi.api.CommandPermission;
 
 @SuppressWarnings("unchecked")
 public class LocationArgument implements Argument, OverrideableSuggestions {
-
-	public enum LocationType {
-		/**
-		 * Represents the integer coordinates of a block, for example: (10, 70, -19)
-		 */
-		BLOCK_POSITION, 
-		
-		/**
-		 * Represents the exact coordinates of a position, for example: (10.24, 70.00, -18.79)
-		 */
-		PRECISE_POSITION;
-	}
 	
 	ArgumentType<?> rawType;
 	
