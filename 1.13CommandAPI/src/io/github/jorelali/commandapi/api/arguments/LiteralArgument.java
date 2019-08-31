@@ -9,6 +9,7 @@ import io.github.jorelali.commandapi.api.exceptions.BadLiteralException;
 public class LiteralArgument implements Argument {
 
 	String literal;
+	public boolean isSuper = false;
 	
 	/**
 	 * A literal argument. Only takes one string value which cannot be modified 
