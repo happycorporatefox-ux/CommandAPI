@@ -4,22 +4,56 @@ import com.mojang.brigadier.arguments.ArgumentType;
 
 import io.github.jorelali.commandapi.api.CommandPermission;
 
-public interface Argument {
+public abstract class Argument implements OverrideableSuggestions {
 		
-	/**
-	 * Returns the brigadier equivalent argument type
-	 */
-	<T> ArgumentType<T> getRawType();
 	
-	/**
-	 * Returns the class of the primitive type that this enum represents
-	 */
-	<V> Class<V> getPrimitiveType();
+	public abstract <V> Class<V> getPrimitiveType();
+	public abstract CommandAPIArgumentType getArgumentType();
 	
-	<T extends Argument> T withPermission(CommandPermission permission);
+	////////////////////////
+	// Raw Argument Types //
+	////////////////////////
 	
-	CommandPermission getArgumentPermission();
+	ArgumentType<?> rawType;
 	
-	CommandAPIArgumentType getArgumentType();
+	@SuppressWarnings("unchecked")
+	public <T> ArgumentType<T> getRawType() {
+		return (ArgumentType<T>) rawType;
+	}
+	
+	/////////////////
+	// Suggestions //
+	/////////////////
+	
+	private DynamicSuggestions suggestions;
+	
+	public Argument overrideSuggestions(String... suggestions) {
+		this.suggestions = mkSuggestions(suggestions);
+		return this;
+	}
+	
+	public Argument overrideSuggestions(DynamicSuggestions suggestions) {
+		this.suggestions = suggestions;
+		return this;
+	}
+	
+	public DynamicSuggestions getOverriddenSuggestions() {
+		return suggestions;
+	}
+	
+	/////////////////
+	// Permissions //
+	/////////////////
+	
+	private CommandPermission permission = null;
+	
+	public Argument withPermission(CommandPermission permission) {
+		this.permission = permission;
+		return this;
+	}
+
+	public CommandPermission getArgumentPermission() {
+		return permission;
+	}
 		
 }
