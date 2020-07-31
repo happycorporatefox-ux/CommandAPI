@@ -554,7 +554,7 @@ public final class CommandAPIHandler {
 				e.printStackTrace(System.out);
 			}
 
-			nms.createDispatcherFile(nmsServer, file, dispatcher);
+			nms.createDispatcherFile(file, dispatcher);
 		}
 	}
 
