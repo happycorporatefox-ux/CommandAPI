@@ -5,15 +5,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+@Primitive("java.lang.String")
 @Retention(RetentionPolicy.SOURCE)
 @Target(ElementType.PARAMETER)
-public @interface StringArgumentA {
-	
-	static class Metadata implements ArgumentMetadata {
-		@Override
-		public Class<?> getPrimitive() {
-			return String.class;
-		}
-	}
-		
+public @interface StringArgumentA {		
 }
