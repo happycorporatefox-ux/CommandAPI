@@ -31,6 +31,8 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import dev.jorel.commandapi.arguments.EntitySelector;
 import dev.jorel.commandapi.arguments.SuggestionProviders;
+import dev.jorel.commandapi.nms.NMS;
+import dev.jorel.commandapi.nms.NMS_1_19_R1;
 import dev.jorel.commandapi.nms.NMS_Common;
 import dev.jorel.commandapi.wrappers.FunctionWrapper;
 import dev.jorel.commandapi.wrappers.ParticleData;
@@ -40,10 +42,11 @@ import net.minecraft.commands.CommandListenerWrapper;
 
 public abstract class BlankNMS extends NMS_Common<CommandListenerWrapper> {
 
+	public static final NMS<?> BASE_NMS = new NMS_1_19_R1();
+	
 	@Override
 	public ArgumentType<?> _ArgumentBlockPredicate() {
-		// TODO Auto-generated method stub
-		return null;
+		return new NMS_1_19_R1()._ArgumentBlockPredicate();
 	}
 
 	@Override
