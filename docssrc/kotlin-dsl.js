@@ -21,8 +21,8 @@
 //   </div>
 
 for (const multiPreNode of document.getElementsByClassName("multi-pre")) {
-    const length = multiPreNode.children.length;
-    for(let i = length - 1; i >= 0; i--) {
+    let buttons = [];
+    for (const child of multiPreNode.children) {
         // We use a sneaky hack to do with how class names are generated. The
         // class names should always be of the form "language-LANGUAGE ... hljs"
         // where LANGUAGE is the language of the pre and ... is a list of other
@@ -33,31 +33,25 @@ for (const multiPreNode of document.getElementsByClassName("multi-pre")) {
         //   ```
         //
         // then the class name is "language-groovy build.gradle hljs"
-        const buttonText = multiPreNode.children[length - i].querySelector("code.hljs").classList[1];
-
+        const buttonText = child.querySelector("code.hljs").classList[1];
         const button = document.createElement("button");
         button.className = "language-selector";
         button.innerText = buttonText;
         button.onclick = function() {
-
-            for (const multiPreNodeChild of multiPreNode.children) {
-                if(multiPreNodeChild.tagName === "PRE") {
-                    multiPreNodeChild.classList.add("hidden");
-                }
-                if(multiPreNodeChild.tagName === "BUTTON") {
-                    multiPreNodeChild.classList.remove("selected");
+            for (const childElement of multiPreNode.children) {
+                switch(childElement.tagName) {
+                    case "PRE": childElement.classList.add("hidden"); break;
+                    case "BUTTON": childElement.classList.remove("selected"); break;
                 }
             }
-
             button.classList.add("selected");
-            this.parentElement.children[[...this.parentElement.children].indexOf(this) + length].classList.remove("hidden");
+            child.classList.remove("hidden");
         };
-
-        multiPreNode.insertBefore(button, multiPreNode.firstChild);
-        
-        if(i === 0) {
-            button.onclick();
-        }
+        buttons.push(button);
     }
-
+    // We do a second pass so we're not mutating the list we're iterating over
+    for (let i = buttons.length - 1; i >= 0; i--) {
+        multiPreNode.insertBefore(buttons[i], multiPreNode.firstChild);
+    }
+    buttons[0].onclick();
 }
