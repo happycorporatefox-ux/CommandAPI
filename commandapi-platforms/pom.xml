@@ -15,5 +15,6 @@
 
 	<modules>
 		<module>commandapi-bukkit</module>
-	</modules>
+        <module>commandapi-velocity</module>
+    </modules>
 </project>
