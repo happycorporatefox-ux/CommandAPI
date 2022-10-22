@@ -1,8 +1,5 @@
 package dev.jorel.commandapi;
 
-import dev.jorel.commandapi.commandsenders.BukkitCommandSender;
-import dev.jorel.commandapi.executors.IExecutorNormal;
-import dev.jorel.commandapi.executors.IExecutorResulting;
 import org.bukkit.command.CommandSender;
 
 public class CommandTree extends AbstractCommandTree<CommandTree, CommandSender> implements BukkitExecutable<CommandTree> {

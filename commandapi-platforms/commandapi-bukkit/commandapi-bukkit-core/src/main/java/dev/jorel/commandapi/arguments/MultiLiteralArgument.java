@@ -27,6 +27,10 @@ import org.bukkit.command.CommandSender;
  * An argument that represents multiple LiteralArguments
  */
 public class MultiLiteralArgument extends AbstractMultiLiteralArgument<MultiLiteralArgument, CommandSender> implements BukkitExecutable<MultiLiteralArgument> {
+	/**
+	 * A multiliteral argument. Takes in string literals which cannot be modified
+	 * @param literals the literals that this argument represents
+	 */
 	public MultiLiteralArgument(String... literals) {
 		super(literals);
 	}
