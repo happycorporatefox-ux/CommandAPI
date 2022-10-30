@@ -24,6 +24,7 @@
 	</repositories>
 
 	<dependencies>
+		<!-- The CommandAPI dependency used when shading -->
 		<dependency>
 			<groupId>dev.jorel</groupId>
 			<artifactId>commandapi-bukkit-shade</artifactId>
