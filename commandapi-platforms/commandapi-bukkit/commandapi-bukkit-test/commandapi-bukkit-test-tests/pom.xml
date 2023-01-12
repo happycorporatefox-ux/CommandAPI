@@ -35,7 +35,6 @@
 	<properties>
 		<minecraft.mappings>1.19.2-R0.1-SNAPSHOT</minecraft.mappings>
 		<spigot.version>1.19.2-R0.1-SNAPSHOT</spigot.version>
-		<powermock.version>2.0.2</powermock.version>
 	</properties>
 
 	<repositories>
@@ -80,21 +79,10 @@
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.github.seeseemelk</groupId>
-			<artifactId>MockBukkit-v1.19</artifactId>
-			<version>2.29.0</version>
-		</dependency>
-		<dependency>
 			<groupId>org.mockito</groupId>
 			<artifactId>mockito-core</artifactId>
 			<version>4.6.1</version>
 		</dependency>
-
-				<dependency>
-					<groupId>io.papermc.paper</groupId>
-					<artifactId>paper-api</artifactId>
-					<version>1.19.2-R0.1-SNAPSHOT</version>
-				</dependency>
 		<dependency>
 			<groupId>dev.jorel</groupId>
 			<artifactId>commandapi-bukkit-shade</artifactId>
@@ -119,6 +107,17 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>test-jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
@@ -202,6 +201,10 @@
 		</profile>
 		<profile>
 			<id>Minecraft_1_16_5</id>
+			<!-- 
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation> -->
 			<dependencies>
 				<dependency>
 					<groupId>dev.jorel</groupId>
@@ -213,11 +216,12 @@
 					<artifactId>MockBukkit-v1.18</artifactId>
 					<version>2.27.0</version>
 				</dependency> -->
-				<!--<dependency>
-					<groupId>io.papermc.paper</groupId>
+				<dependency>
+					<groupId>com.destroystokyo.paper</groupId>
 					<artifactId>paper-api</artifactId>
-					<version>1.18-R0.1-SNAPSHOT</version>
-				</dependency>-->
+					<version>1.16.5-R0.1-SNAPSHOT</version>
+					<scope>provided</scope>
+				</dependency>
 				<dependency>
 					<groupId>org.spigotmc</groupId>
 					<artifactId>spigot</artifactId>
