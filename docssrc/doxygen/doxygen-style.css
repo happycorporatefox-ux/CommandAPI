@@ -327,6 +327,10 @@ li.navelem a {
     line-height: 100%
 }
 
+.memproto a, .memproto a:visited {
+    color: var(--linkfont);
+}
+
 .memproto a:hover {
     color: var(--mem-subtitle-font-hover);
 }
@@ -684,4 +688,31 @@ div.center {
 
 .plantumlgraph > img {
     width: 80%;
+}
+
+/***********************************/
+
+/*********** Deprecated List ***********/
+
+/***********************************/
+
+dl.reflist dt {
+    border: none;
+    background-image: none;
+    background-color: var(--mem-subtitle-bg);
+    color: var(--mem-subtitle-font);
+    font-size: inherit;
+    line-height: 100%;
+    text-shadow: none;
+    border-radius: 0;
+    padding: 10px;
+}
+
+dl.reflist dd {
+    border: none;
+    background-color: var(--mem-content-bg);
+    background-image: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 10px;
 }
