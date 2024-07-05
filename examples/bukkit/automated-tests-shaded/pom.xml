@@ -9,12 +9,6 @@
 	</properties>
 
 	<repositories>
-		<!-- This adds the Spigot Maven repository to the build -->
-		<repository>
-			<id>spigot-repo</id>
-			<url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
-		</repository>
-
 		<!-- Paper repository is required by MockBukkit -->
 		<repository>
 			<id>papermc</id>
@@ -47,6 +41,7 @@
 			<groupId>dev.jorel</groupId>
 			<artifactId>commandapi-bukkit-shade</artifactId>
 			<version>9.6.0-SNAPSHOT</version>
+			<scope>compile</scope>
 		</dependency>
 
 		<!--Adds the Spigot API to write the plugin -->
