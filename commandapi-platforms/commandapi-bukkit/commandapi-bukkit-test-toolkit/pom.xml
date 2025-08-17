@@ -96,36 +96,7 @@
 			</resource>
 		</resources>
 
-		<!-- Remove commandapi-core's VersionHandler in favor of ours -->
 		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-shade-plugin</artifactId>
-				<executions>
-					<execution>
-						<phase>package</phase>
-						<goals>
-							<goal>shade</goal>
-						</goals>
-						<configuration>
-							<filters>
-								<filter>
-									<artifact>dev.jorel:commandapi-core</artifact>
-									<excludes>
-										<exclude>dev/jorel/commandapi/CommandAPIVersionHandler**</exclude>
-									</excludes>
-								</filter>
-							</filters>
-							<transformers>
-								<transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
-									<resource>LICENSE</resource>
-								</transformer>
-							</transformers>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-
 			<!-- Run our own tests -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
