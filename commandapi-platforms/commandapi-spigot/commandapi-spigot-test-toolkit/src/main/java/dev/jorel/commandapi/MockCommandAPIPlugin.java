@@ -6,7 +6,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.function.Consumer;
 
 /**
- * Loads the CommandAPI in this abstract Bukkit environment.
+ * Loads the CommandAPI in this mock Spigot environment.
  */
 public class MockCommandAPIPlugin extends JavaPlugin {
 	// Allow loading with settings,
